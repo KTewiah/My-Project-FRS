@@ -1,0 +1,438 @@
+'use client';
+
+import { useState, useEffect, useMemo } from 'react';
+import Link from 'next/link';
+
+export default function TipsPage() {
+  const [activeCategory, setActiveCategory] = useState('all');
+  const [searchTerm, setSearchTerm] = useState('');
+  const [tips, setTips] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [selectedTip, setSelectedTip] = useState(null);
+  const [showModal, setShowModal] = useState(false);
+
+  // Static tips data (we'll replace this with API calls later)
+  const staticTips = [
+    {
+      id: 1,
+      category: 'online',
+      title: 'Verify Online Sellers',
+      description:
+        'Always verify the legitimacy of online sellers before making purchases.',
+      icon: 'fas fa-shield-alt',
+      details: [
+        'Check seller reviews and ratings',
+        'Verify contact information and physical address',
+        'Use secure payment methods',
+        'Be wary of deals that seem too good to be true',
+      ],
+    },
+    {
+      id: 2,
+      category: 'phone',
+      title: 'Phone Scam Protection',
+      description:
+        'Learn how to identify and avoid phone scams and fraudulent calls.',
+      icon: 'fas fa-phone-slash',
+      details: [
+        'Never give personal information over unsolicited calls',
+        'Verify caller identity independently',
+        'Hang up on suspicious calls immediately',
+        'Report scam numbers to authorities',
+      ],
+    },
+    {
+      id: 3,
+      category: 'banking',
+      title: 'Secure Banking Practices',
+      description: 'Protect your financial information and banking details.',
+      icon: 'fas fa-university',
+      details: [
+        'Use official banking apps and websites only',
+        'Enable two-factor authentication',
+        'Monitor your accounts regularly',
+        'Never share banking credentials',
+      ],
+    },
+    {
+      id: 4,
+      category: 'email',
+      title: 'Email Security',
+      description:
+        'Identify and avoid phishing emails and malicious attachments.',
+      icon: 'fas fa-envelope-open-text',
+      details: [
+        'Check sender email addresses carefully',
+        "Don't click suspicious links",
+        'Verify requests independently',
+        'Report phishing attempts',
+      ],
+    },
+    {
+      id: 5,
+      category: 'social',
+      title: 'Social Media Safety',
+      description: 'Stay safe while using social media platforms.',
+      icon: 'fas fa-users',
+      details: [
+        'Keep personal information private',
+        'Be cautious of friend requests from strangers',
+        "Don't share location in real-time",
+        'Report suspicious accounts',
+      ],
+    },
+    {
+      id: 6,
+      category: 'investment',
+      title: 'Investment Fraud Prevention',
+      description: 'Avoid investment scams and fraudulent schemes.',
+      icon: 'fas fa-chart-line',
+      details: [
+        'Research investment opportunities thoroughly',
+        'Be wary of guaranteed high returns',
+        'Verify credentials of financial advisors',
+        "Don't invest under pressure",
+      ],
+    },
+    {
+      id: 7,
+      category: 'land',
+      title: 'Land Fraud Prevention',
+      description: 'Protect yourself from land and property fraud schemes.',
+      icon: 'fas fa-home',
+      details: [
+        'Verify land ownership documents at the Lands Commission',
+        'Conduct proper due diligence before any land purchase',
+        'Use certified surveyors for land verification',
+        'Ensure all transactions are done through legal channels',
+        'Beware of multiple sales of the same land',
+        'Check for any existing litigation on the property',
+      ],
+    },
+    {
+      id: 8,
+      category: 'identity',
+      title: 'Identity Theft Protection',
+      description: 'Keep your personal identity safe from fraudsters.',
+      icon: 'fas fa-id-card',
+      priority: 'high',
+      author: 'Security Team',
+      datePublished: '2024-12-15',
+      readTime: '3 min',
+      tags: ['identity', 'documents', 'security'],
+      details: [
+        'Keep important documents in a secure location',
+        'Monitor your credit reports regularly',
+        'Shred documents containing personal information',
+        'Be cautious when sharing personal details online',
+        'Use strong, unique passwords for all accounts',
+        'Report identity theft immediately to authorities',
+      ],
+      extendedContent: 'Identity theft is one of the fastest-growing crimes. Protect yourself by being vigilant about who has access to your personal information.',
+    },
+    {
+      id: 9,
+      category: 'mobile',
+      title: 'Mobile Money Security',
+      description: 'Safe practices for mobile money transactions.',
+      icon: 'fas fa-mobile-alt',
+      priority: 'high',
+      author: 'Financial Security Team',
+      datePublished: '2024-12-10',
+      readTime: '4 min',
+      tags: ['mobile-money', 'transactions', 'ghana'],
+      details: [
+        'Keep your mobile money PIN secret',
+        'Verify recipient details before sending money',
+        'Check transaction confirmations carefully',
+        'Report unauthorized transactions immediately',
+        'Use official mobile money agents only',
+        'Avoid sharing account details over calls or SMS',
+      ],
+      extendedContent: 'Mobile money fraud is common in Ghana. Always verify transactions and keep your credentials secure.',
+    },
+    {
+      id: 10,
+      category: 'romance',
+      title: 'Romance Scam Prevention',
+      description: 'Protect yourself from online romance and dating scams.',
+      icon: 'fas fa-heart-broken',
+      priority: 'medium',
+      author: 'Cybercrime Unit',
+      datePublished: '2024-12-05',
+      readTime: '5 min',
+      tags: ['romance', 'dating', 'online'],
+      details: [
+        'Be wary of people who profess love quickly',
+        'Never send money to someone you haven\'t met',
+        'Video chat before getting emotionally involved',
+        'Watch for inconsistencies in their stories',
+        'Research their photos using reverse image search',
+        'Trust your instincts if something feels wrong',
+      ],
+      extendedContent: 'Romance scammers prey on emotions. Take time to verify the identity of people you meet online.',
+    },
+  ];
+
+  // Load tips on component mount
+  useEffect(() => {
+    // Simulate API call
+    const loadTips = async () => {
+      setLoading(true);
+      try {
+        // For now, use static data
+        // Later: const response = await fetch('/api/tips');
+        await new Promise(resolve => setTimeout(resolve, 500)); // Simulate loading
+        setTips(staticTips);
+      } catch (error) {
+        console.error('Error loading tips:', error);
+        setTips(staticTips); // Fallback to static data
+      } finally {
+        setLoading(false);
+      }
+    };
+    
+    loadTips();
+  }, []);
+
+  const categories = [
+    { id: 'all', name: 'All Tips', icon: 'fas fa-list' },
+    { id: 'online', name: 'Online Safety', icon: 'fas fa-globe' },
+    { id: 'phone', name: 'Phone Security', icon: 'fas fa-phone' },
+    { id: 'banking', name: 'Banking', icon: 'fas fa-university' },
+    { id: 'email', name: 'Email Safety', icon: 'fas fa-envelope' },
+    { id: 'social', name: 'Social Media', icon: 'fas fa-users' },
+    { id: 'investment', name: 'Investment', icon: 'fas fa-chart-line' },
+    { id: 'land', name: 'Land Fraud', icon: 'fas fa-home' },
+    { id: 'identity', name: 'Identity Theft', icon: 'fas fa-id-card' },
+    { id: 'mobile', name: 'Mobile Money', icon: 'fas fa-mobile-alt' },
+    { id: 'romance', name: 'Romance Scams', icon: 'fas fa-heart' },
+  ];
+
+  // Enhanced filtering with search
+  const filteredTips = useMemo(() => {
+    let result = tips;
+    
+    // Filter by category
+    if (activeCategory !== 'all') {
+      result = result.filter((tip) => tip.category === activeCategory);
+    }
+    
+    // Filter by search term
+    if (searchTerm) {
+      const searchLower = searchTerm.toLowerCase();
+      result = result.filter((tip) =>
+        tip.title.toLowerCase().includes(searchLower) ||
+        tip.description.toLowerCase().includes(searchLower) ||
+        tip.details.some(detail => detail.toLowerCase().includes(searchLower)) ||
+        (tip.tags && tip.tags.some(tag => tag.toLowerCase().includes(searchLower)))
+      );
+    }
+    
+    // Sort by priority (high first) then by date
+    result.sort((a, b) => {
+      const priorityOrder = { high: 3, medium: 2, low: 1 };
+      const aPriority = priorityOrder[a.priority] || 1;
+      const bPriority = priorityOrder[b.priority] || 1;
+      
+      if (aPriority !== bPriority) {
+        return bPriority - aPriority;
+      }
+      
+      return new Date(b.datePublished || '2024-01-01') - new Date(a.datePublished || '2024-01-01');
+    });
+    
+    return result;
+  }, [tips, activeCategory, searchTerm]);
+
+  const openTipModal = (tip) => {
+    setSelectedTip(tip);
+    setShowModal(true);
+  };
+
+  const closeTipModal = () => {
+    setSelectedTip(null);
+    setShowModal(false);
+  };
+
+  const getPriorityBadgeClass = (priority) => {
+    switch (priority) {
+      case 'high': return 'bg-danger';
+      case 'medium': return 'bg-warning';
+      case 'low': return 'bg-info';
+      default: return 'bg-secondary';
+    }
+  };
+
+  const formatDate = (dateString) => {
+    const date = new Date(dateString);
+    return date.toLocaleDateString('en-GB', {
+      year: 'numeric',
+      month: 'short',
+      day: 'numeric'
+    });
+  };
+
+  if (loading) {
+    return (
+      <div className="container-fluid bg-light min-vh-100 d-flex align-items-center justify-content-center" style={{ marginTop: '85px' }}>
+        <div className="text-center">
+          <div className="spinner-border text-primary mb-3" role="status" style={{ width: '3rem', height: '3rem' }}>
+            <span className="visually-hidden">Loading...</span>
+          </div>
+          <h5 className="text-muted">Loading Safety Tips...</h5>
+        </div>
+      </div>
+    );
+  }
+    { id: 'all', name: 'All Tips', icon: 'fas fa-list' },
+    { id: 'online', name: 'Online Safety', icon: 'fas fa-globe' },
+    { id: 'phone', name: 'Phone Security', icon: 'fas fa-phone' },
+    { id: 'banking', name: 'Banking', icon: 'fas fa-university' },
+    { id: 'email', name: 'Email Safety', icon: 'fas fa-envelope' },
+    { id: 'social', name: 'Social Media', icon: 'fas fa-users' },
+    { id: 'investment', name: 'Investment', icon: 'fas fa-chart-line' },
+    { id: 'land', name: 'Land Fraud', icon: 'fas fa-home' },
+  ];
+
+  const filteredTips =
+    activeCategory === 'all'
+      ? tips
+      : tips.filter((tip) => tip.category === activeCategory);
+
+  return (
+    // STUDY NOTE: Updated spacing to use marginTop and proper padding for navbar clearance
+    <div className="container-fluid bg-light min-vh-100" style={{ marginTop: '85px', paddingTop: '2rem', paddingBottom: '2rem' }}>
+      <div className="container">
+        {/* Header */}
+        <div className="text-center mb-5">
+          <h1 className="display-4 fw-bold text-dark mb-3">
+            <i className="fas fa-lightbulb text-warning me-3"></i>
+            Fraud Prevention Tips
+          </h1>
+          <p className="lead text-muted">
+            Stay informed and protect yourself with these essential safety tips
+          </p>
+        </div>
+
+        {/* Category Filter */}
+        <div className="row mb-5">
+          <div className="col-12">
+            <div className="card shadow-sm">
+              <div className="card-body">
+                <h5 className="card-title mb-3">
+                  <i className="fas fa-filter me-2"></i>
+                  Filter by Category
+                </h5>
+                <div className="row g-2">
+                  {categories.map((category) => (
+                    <div key={category.id} className="col-6 col-md-4 col-lg-3">
+                      <button
+                        className={`btn w-100 py-2 ${
+                          activeCategory === category.id
+                            ? 'btn-primary'
+                            : 'btn-outline-primary'
+                        }`}
+                        onClick={() => setActiveCategory(category.id)}
+                      >
+                        <i className={`${category.icon} me-2`}></i>
+                        {category.name}
+                      </button>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Tips Grid */}
+        <div className="row g-4">
+          {filteredTips.map((tip) => (
+            <div key={tip.id} className="col-md-6 col-lg-4">
+              <div className="card h-100 shadow-sm border-0 tip-card">
+                <div className="card-body">
+                  <div className="text-center mb-3">
+                    <div className="tip-icon bg-primary text-white rounded-circle d-inline-flex align-items-center justify-content-center mb-3">
+                      <i className={tip.icon}></i>
+                    </div>
+                    <h5 className="card-title fw-bold">{tip.title}</h5>
+                    <p className="card-text text-muted">{tip.description}</p>
+                  </div>
+
+                  <div className="tip-details">
+                    <h6 className="fw-semibold mb-2">
+                      <i className="fas fa-check-circle text-success me-2"></i>
+                      Key Points:
+                    </h6>
+                    <ul className="list-unstyled">
+                      {tip.details.map((detail, index) => (
+                        <li key={index} className="mb-2">
+                          <i className="fas fa-chevron-right text-primary me-2"></i>
+                          <small>{detail}</small>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+
+                <div className="card-footer bg-transparent border-0 pt-0">
+                  <div className="d-flex justify-content-between align-items-center">
+                    <span className="badge bg-primary">
+                      {categories.find((cat) => cat.id === tip.category)
+                        ?.name || 'General'}
+                    </span>
+                    <button className="btn btn-sm btn-outline-primary">
+                      <i className="fas fa-share-alt me-1"></i>
+                      Share
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        {/* No results message */}
+        {filteredTips.length === 0 && (
+          <div className="text-center py-5">
+            <i className="fas fa-search fa-3x text-muted mb-3"></i>
+            <h4 className="text-muted">No tips found</h4>
+            <p className="text-muted">Try selecting a different category</p>
+          </div>
+        )}
+
+        {/* Call to Action */}
+        <div className="row mt-5">
+          <div className="col-12">
+            <div className="card bg-primary text-white">
+              <div className="card-body text-center py-4">
+                <h3 className="fw-bold mb-3">
+                  <i className="fas fa-exclamation-triangle me-2"></i>
+                  Encountered Fraud?
+                </h3>
+                <p className="lead mb-4">
+                  If you&apos;ve been a victim of fraud or encountered
+                  suspicious activity, report it immediately.
+                </p>
+                <div className="d-flex gap-3 justify-content-center flex-wrap">
+                  <a href="/register" className="btn btn-light btn-lg">
+                    <i className="fas fa-flag me-2"></i>
+                    Report Fraud
+                  </a>
+                  <a
+                    href="tel:+233544588204"
+                    className="btn btn-outline-light btn-lg"
+                  >
+                    <i className="fas fa-phone me-2"></i>
+                    Emergency Line
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}

@@ -1,0 +1,28 @@
+<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+        <linearGradient id="shieldGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" style="stop-color:#2c3e50;stop-opacity:1" />
+            <stop offset="40%" style="stop-color:#dc3755;stop-opacity:1" />
+            <stop offset="100%" style="stop-color:#b388eb;stop-opacity:1" />
+        </linearGradient>
+        <linearGradient id="innerGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" style="stop-color:#f0f5f9;stop-opacity:0.9" />
+            <stop offset="100%" style="stop-color:#ffffff;stop-opacity:0.3" />
+        </linearGradient>
+        <linearGradient id="checkGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" style="stop-color:#ffffff;stop-opacity:1" />
+            <stop offset="100%" style="stop-color:#f0f5f9;stop-opacity:0.9" />
+        </linearGradient>
+    </defs>
+    <path d="M50 8 C32 8, 18 16, 18 28 C18 48, 28 78, 50 92 C72 78, 82 48, 82 28 C82 16, 68 8, 50 8 Z" 
+          fill="url(#shieldGradient)" stroke="#2c3e50" stroke-width="1.5"/>
+    <path d="M50 12 C34 12, 22 18, 22 28 C22 46, 30 72, 50 84 C70 72, 78 46, 78 28 C78 18, 66 12, 50 12 Z" 
+          fill="url(#innerGradient)"/>
+    <rect x="35" y="25" width="30" height="2" fill="rgba(220,55,85,0.3)"/>
+    <rect x="35" y="30" width="25" height="2" fill="rgba(179,136,235,0.3)"/>
+    <rect x="35" y="35" width="20" height="2" fill="rgba(220,55,85,0.3)"/>
+    <path d="M38 50 L45 57 L62 40" stroke="url(#checkGradient)" stroke-width="4" 
+          fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="65" cy="30" r="3" fill="#dc3755" opacity="0.8"/>
+    <rect x="63" y="28" width="4" height="4" fill="none" stroke="#f0f5f9" stroke-width="1"/>
+</svg>

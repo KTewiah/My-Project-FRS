@@ -2,20 +2,45 @@
   "name": "fraud_reporting",
   "version": "0.1.0",
   "private": true,
+  "type": "module",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "init-db": "node init-database.js",
+    "init-local-db": "node init-local-database.js",
+    "create-admin": "node create-admin-local.js",
+    "seed-sample-data": "node seed-sample-data.js",
+    "db-stats": "node -e \"import('./src/lib/database.js').then(db => db.default.getStats().then(console.log))\"",
+    "local-db-stats": "node local-db-manager.js stats",
+    "local-db-test": "node local-db-manager.js test",
+    "local-db-backup": "node local-db-manager.js backup"
   },
   "dependencies": {
+    "@fortawesome/fontawesome-free": "^6.7.2",
+    "bcrypt": "^6.0.0",
+    "bcryptjs": "^3.0.2",
+    "bootstrap": "^5.3.7",
+    "chart.js": "^4.5.0",
+    "dotenv": "^17.2.1",
+    "formidable": "^3.5.4",
+    "jsonwebtoken": "^9.0.2",
+    "jspdf": "^3.0.1",
+    "mongodb": "^6.17.0",
+    "mongoose": "^8.17.0",
+    "next": "15.3.5",
+    "nodemailer": "^7.0.6",
     "react": "^19.0.0",
+    "react-bootstrap": "^2.10.10",
+    "react-chartjs-2": "^5.3.0",
     "react-dom": "^19.0.0",
-    "next": "15.3.5"
+    "resend": "^6.1.0",
+    "sass": "^1.89.2"
   },
   "devDependencies": {
+    "@eslint/eslintrc": "^3",
     "eslint": "^9",
-    "eslint-config-next": "15.3.5",
-    "@eslint/eslintrc": "^3"
+    "eslint-config-next": "15.3.5"
   }
 }
